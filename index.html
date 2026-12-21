@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b1a">
+<meta name="description" content="A little world, made just for Suraiya.">
+<title>Suraiya — A World Made For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loading" class="loading"><div class="loader-orbit"></div><p>Preparing a little magic...</p></div>
+<button id="soundToggle" class="sound-toggle" aria-label="Toggle sound">♫ <span>Sound off</span></button>
+<main>
+<section id="intro" class="scene intro active">
+  <div class="stars"></div><div class="intro-glow"></div>
+  <div class="intro-content">
+    <p class="eyebrow reveal">A LITTLE SOMETHING, JUST FOR YOU</p>
+    <h1 class="intro-line">Some days are <em>special...</em></h1>
+    <p class="intro-second">But today is special because of <span>YOU.</span></p>
+    <div class="name-reveal">SURAIYA</div>
+    <p class="intro-sub">A world made just for you</p>
+    <button class="primary-btn" id="enterBtn">ENTER YOUR WORLD <span>↗</span></button>
+  </div>
+  <div class="scroll-hint">MADE WITH A LITTLE MAGIC <span>✦</span></div>
+</section>
+
+<section id="story" class="scene story">
+  <div class="story-top"><p class="eyebrow">A JOURNEY FOR YOU</p><h2>Every little moment<br><em>deserves to shine.</em></h2><p class="story-lead">So here's a tiny world, filled with wishes, wonder and a little adventure.</p></div>
+  <div class="timeline">
+    <div class="timeline-line"><div id="lineFill"></div></div>
+    <article class="wish-card left"><span class="wish-icon">✧</span><p class="card-kicker">A LITTLE WISH</p><h3>May your days<br>feel like sunshine.</h3><p>May ordinary mornings turn into beautiful memories, and may you always find a reason to smile.</p><span class="card-flower">✿</span></article>
+    <article class="wish-card right"><span class="wish-icon">☾</span><p class="card-kicker">A LITTLE REMINDER</p><h3>You make the world<br>a softer place.</h3><p>Never forget how wonderfully unique you are. Keep being your bright, lovely self.</p><span class="card-flower">❀</span></article>
+    <article class="wish-card left"><span class="wish-icon">♡</span><p class="card-kicker">A WISH FOR THE YEAR AHEAD</p><h3>More laughter.<br>More adventures.</h3><p>May this new chapter bring kind people, happy surprises and dreams that find their way to you.</p><span class="card-flower">✧</span></article>
+    <article class="wish-card right"><span class="wish-icon">✦</span><p class="card-kicker">AND ONE LAST THING...</p><h3>Your next surprise<br>is waiting.</h3><p>You've read the wishes. Now it's time to step into the story.</p><span class="card-flower">✿</span></article>
+  </div>
+  <div class="story-end"><p class="eyebrow">THE ADVENTURE BEGINS</p><h2>Ready for your<br><em>biggest adventure?</em></h2><button id="jumpBtn" class="primary-btn">TAKE THE BIG JUMP <span>↓</span></button></div>
+</section>
+
+<section id="game" class="scene game">
+  <div class="game-head"><div><p class="eyebrow">LEVEL 01 · THE GOLDEN SLIDE</p><h2>Catch the <em>little moments.</em></h2></div><div class="coin-count">✦ <b id="coinCount">0</b><small>/ 12</small></div></div>
+  <div class="game-stage" id="gameStage">
+    <div class="game-sky"></div><div class="game-cloud cloud-a"></div><div class="game-cloud cloud-b"></div>
+    <div class="slide-track"></div><div class="slide-shine"></div>
+    <div id="coins"></div>
+    <div id="player" class="player"><div class="player-hair"></div><div class="player-face">☺</div><div class="player-body"></div><div class="player-spark">✦</div></div>
+    <div class="game-start" id="gameStart"><p class="eyebrow">YOUR ADVENTURE AWAITS</p><h3>Ready, set,<br><em>slide!</em></h3><button class="primary-btn" id="startGame">START SLIDING</button></div>
+    <div class="game-finish hidden" id="gameFinish"><p class="eyebrow">YOU DID IT!</p><h3>Every coin,<br>collected.</h3><button class="primary-btn" id="toChest">MEET YOUR MYSTERY <span>→</span></button></div>
+  </div>
+  <div class="game-controls"><button id="leftBtn" aria-label="Move left">←</button><span>USE ARROWS OR TOUCH TO MOVE</span><button id="rightBtn" aria-label="Move right">→</button></div>
+</section>
+
+<section id="chest" class="scene chapter">
+  <div class="ambient"></div><p class="eyebrow">LEVEL 02 · THE MYSTERY</p><h2>A little treasure<br><em>for a special girl.</em></h2>
+  <p class="chapter-copy">You've gathered every golden moment. Place them in the box and see what the universe left for you.</p>
+  <div class="treasure-wrap"><div class="treasure-glow"></div><div class="treasure" id="treasure"><div class="chest-lid"><span>✦</span></div><div class="chest-base"><div class="chest-lock">✧</div></div></div></div>
+  <p class="chest-status" id="chestStatus">12 golden coins are ready</p>
+  <button id="openChest" class="primary-btn">PLACE COINS IN THE BOX</button>
+  <div id="keyReveal" class="key-reveal hidden"><div class="gold-key">⚿</div><h3>You found the key!</h3><p>But what does this little key unlock?</p><button id="takeKey" class="primary-btn">FIND OUT <span>→</span></button></div>
+</section>
+
+<section id="balloons" class="scene balloon-scene">
+  <div class="balloon-sky"></div><p class="eyebrow">LEVEL 03 · UP, UP & AWAY</p><h2>Follow the <em>balloons.</em></h2><p class="chapter-copy">A golden key, a sky full of wishes, and somewhere beautiful waiting below.</p>
+  <div class="balloon-cluster"><span class="balloon b1">✦</span><span class="balloon b2">♡</span><span class="balloon b3">✧</span><span class="balloon b4">✿</span><span class="balloon b5">✦</span></div>
+  <div class="flying-character">☺<span>⚿</span></div>
+  <button id="flyBtn" class="primary-btn">JUMP WITH THE BALLOONS <span>↑</span></button>
+</section>
+
+<section id="house" class="scene house-scene">
+  <div class="night-moon"></div><div class="meadow"></div><p class="eyebrow">LEVEL 04 · SOMEWHERE SPECIAL</p><h2>A little light<br><em>in the dark.</em></h2>
+  <div class="house-wrap"><div class="house"><div class="roof"></div><div class="house-body"><div class="window w1"></div><div class="window w2"></div><div class="door" id="door"><div class="door-knob"></div></div></div><div class="house-label">SURAIYA'S LITTLE WORLD</div></div></div>
+  <p class="chapter-copy">There's a surprise waiting inside. Use the key to open the door.</p>
+  <button id="unlockDoor" class="primary-btn">UNLOCK THE DOOR <span>⚿</span></button>
+</section>
+
+<section id="party" class="scene party-scene">
+  <div id="partyDark" class="party-dark"><p class="eyebrow">SOMEONE HAS A SURPRISE...</p><h2>It's a little<br><em>too quiet in here.</em></h2><button id="lightsBtn" class="primary-btn">TURN ON THE LIGHTS</button></div>
+  <div id="partyRoom" class="party-room hidden">
+    <div class="party-lights"></div><div class="party-banner">HAPPY BIRTHDAY <strong>SURAIYA</strong></div>
+    <div class="confetti" id="confetti"></div>
+    <div class="guests"><span>🙌</span><span>🥳</span><span>🎉</span><span>🙌</span><span>🥳</span></div>
+    <h2 class="party-title">HAPPY BIRTHDAY,<br><em>SURAIYA!</em></h2>
+    <p class="party-cheer">Surprise! This whole little world was waiting for you. ✨</p>
+    <div class="cake-area"><div class="cake-candles"><i></i><i></i><i></i></div><div class="cake-top"></div><div class="cake-body"><span>♡</span></div><div class="cake-plate"></div></div>
+    <div class="party-actions"><button id="exploreBtn" class="secondary-btn">EXPLORE THE PARTY ✿</button><button id="cutBtn" class="primary-btn">CUT THE CAKE 🎂</button></div>
+  </div>
+</section>
+
+<section id="explore" class="scene explore-scene">
+  <p class="eyebrow">A LITTLE WALK AROUND</p><h2>Stay a little.<br><em>Look around.</em></h2>
+  <p class="chapter-copy">A garden full of tiny details, just for you.</p>
+  <div class="garden"><div class="garden-house"></div><div class="garden-lights">✦　✧　✦　✧　✦</div><div class="garden-flowers">✿　❀　✿　❀　✿</div><div class="garden-note">YOU MAKE LIFE BLOOM</div></div>
+  <button id="backCake" class="primary-btn">BACK TO THE CAKE 🎂</button>
+</section>
+
+<section id="cake" class="scene cake-scene">
+  <p class="eyebrow">THE SWEETEST MOMENT</p><h2>Make a wish,<br><em>Suraiya.</em></h2>
+  <p class="chapter-copy">Take a deep breath, make your wish, and tap the cake to cut your first slice.</p>
+  <div class="big-cake-wrap" id="cakeTap" role="button" tabindex="0" aria-label="Tap to cut the cake">
+    <div class="candle-flames"><i></i><i></i><i></i></div><div class="big-cake"><div class="icing">♡ SURAIYA ♡</div><div class="cake-slice"></div></div><div class="cake-dish"></div><div class="knife">🔪</div>
+  </div>
+  <p class="tap-hint" id="cakeHint">TAP THE CAKE TO CUT IT ✨</p>
+  <div id="cakeDone" class="cake-done hidden"><h3>Wish made. Slice shared. 💗</h3><p>May every wish you make find its way to you.</p><button id="outroBtn" class="primary-btn">ONE LAST MESSAGE <span>→</span></button></div>
+</section>
+
+<section id="outro" class="scene outro-scene">
+  <div class="outro-stars"></div><div class="outro-content"><p class="eyebrow">AND BEFORE YOU GO...</p><h1>Happy Birthday,<br><em>Suraiya.</em></h1><div class="outro-divider">✦　♡　✦</div><p class="outro-wish">May your life always be filled with happiness, beautiful memories and endless reasons to smile.</p><p class="outro-final">You deserve all the happiness in the world.</p><span class="signature">A little world, made just for you.</span><button id="replayBtn" class="secondary-btn">↺ EXPERIENCE IT AGAIN</button></div>
+</section>
+</main>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body></html>
